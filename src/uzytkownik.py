@@ -10,10 +10,48 @@ class Uzytkownik(ABC):
         Uzytkownik._licznik += 1
         self._id = f"{self._prefiks}-{Uzytkownik._licznik:03d}"
 
+
+
+    def __str__(self):
+        status_aktywny = "Aktywny" if self.aktywny else "Nieaktywny"
+        return f"{type(self).__name__}: {self.nazwa} - {self.id}, {status_aktywny}"
+
+
+
     @property
     @abstractmethod
     def _prefiks(self) -> str:
         ...
+
+
+
+
+    def moze_zarzadzac_uzytkownikami(self):
+        return False
+
+
+    def dezaktywuj(self, sprawdzający):
+        if not sprawdzający.moze_zarzadzac_uzytkownikami():
+            raise PermissionError("Brak możliwości zmiany stanu użytkownika.")
+        if sprawdzający is self:
+            raise PermissionError("Administrator nie może sam siebie usunąć.")
+        if not sprawdzający.aktywny:
+            raise PermissionError("Dezaktywowany administrator nie ma uprawnień.")
+        self._aktywny = False
+
+
+    def aktywuj(self, sprawdzający):
+            if not sprawdzający.moze_zarzadzac_uzytkownikami():
+                raise PermissionError("Brak możliwości zmiany stanu użytkownika.")
+            if not sprawdzający.aktywny:
+                raise PermissionError("Dezaktywowany administrator nie ma uprawnień.")
+            
+            self._aktywny = True
+
+
+
+    def moze_zmieniac_status(self):
+        return False
 
     @property
     def id(self):
@@ -59,6 +97,6 @@ class Uzytkownik(ABC):
             raise ValueError("Spacja nie może występować w emailu.")
         self._email = wartosc
 
-
+    
 
 
