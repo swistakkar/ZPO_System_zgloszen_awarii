@@ -75,7 +75,7 @@ class Uzytkownik(ABC):
             raise TypeError("Nazwa musi być tekstem.")
         wartosc = wartosc.strip()
         if len(wartosc) < 3:
-            raise ValueError("Nazwa musi mieć conajmniej 3 litery.")
+            raise ValueError("Nazwa musi mieć conajmniej 3 znaki.")
         self._nazwa = wartosc
 
     @email.setter
@@ -93,8 +93,10 @@ class Uzytkownik(ABC):
         _, domena = wartosc.split("@")
         if domena.startswith(".") or domena.endswith("."):
             raise ValueError("Domena emailu nie może zaczynać się lub kończyć kropką.")
-        if " " in wartosc:
-            raise ValueError("Spacja nie może występować w emailu.")
+        if ".." in domena:
+            raise ValueError("Kropki w domenie emailu nie mogą być przy sobie")
+        if any(znak.isspace() for znak in wartosc):
+            raise ValueError("Znaki białe nie mogą występować w emailu.")
         self._email = wartosc
 
     
