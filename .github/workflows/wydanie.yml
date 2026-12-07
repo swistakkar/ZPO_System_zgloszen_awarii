@@ -28,7 +28,7 @@ jobs:
         run: python -m pytest -v
 
       - name: Zbuduj paczkę
-        run: zip -r system-zgloszen-${{ github.ref_name }}.zip src requirements.txt README.md
+        run: zip -r system-zgloszen-${{ github.ref_name }}.zip src requirements.txt README.md -x "*__pycache__*"
 
       - name: Utwórz wydanie
         uses: softprops/action-gh-release@v2
